@@ -1,63 +1,30 @@
 {
-  "name": "gatsby-starter-blog",
+  "name": "little-nerd-adventure",
   "private": true,
-  "description": "A starter for a blog powered by Gatsby and Markdown",
-  "version": "0.1.0",
-  "author": "Kyle Mathews <mathews.kyle@gmail.com>",
-  "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
+  "type": "module",
+  "scripts": {
+    "build": "node --import tsx scripts/build.jsx",
+    "develop": "npm run build && concurrently -k 'tsx watch --include \"content/**/*\" --include \"src/**/*\" scripts/build.jsx' 'serve public'",
+    "start": "npm run develop",
+    "serve": "serve public",
+    "deploy": "npm run build && gh-pages -d public --dotfiles"
   },
   "dependencies": {
-    "@emotion/react": "^11.5.0",
-    "@emotion/server": "latest",
-    "@emotion/styled": "^11.3.0",
-    "@mdx-js/mdx": "^1.6.22",
-    "@mdx-js/react": "^1.6.22",
-    "@mui/material": "^5.0.6",
-    "gatsby": "latest",
-    "gatsby-plugin-feed": "^4.0.0",
-    "gatsby-plugin-image": "^2.0.0",
-    "gatsby-plugin-manifest": "^4.0.0",
-    "gatsby-plugin-mdx": "^3.6.0",
-    "gatsby-plugin-offline": "^5.0.0",
-    "gatsby-plugin-react-helmet": "^5.0.0",
-    "gatsby-plugin-sharp": "^4.0.0",
-    "gatsby-remark-copy-linked-files": "^5.0.0",
-    "gatsby-remark-images": "^6.0.0",
-    "gatsby-remark-prismjs": "^6.0.0",
-    "gatsby-remark-responsive-iframe": "^5.0.0",
-    "gatsby-remark-smartypants": "^5.0.0",
-    "gatsby-source-filesystem": "^4.0.0",
-    "gatsby-transformer-remark": "^5.0.0",
-    "gatsby-transformer-sharp": "^4.0.0",
-    "prismjs": "^1.25.0",
-    "react": "^17.0.1",
-    "react-dom": "^17.0.1",
-    "react-helmet": "^6.1.0",
-    "typeface-merriweather": "0.0.72",
-    "typeface-montserrat": "0.0.75"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "prettier": "^2.4.1"
-  },
-  "homepage": "https://github.com/gatsbyjs/gatsby-starter-blog#readme",
-  "keywords": [
-    "gatsby"
-  ],
-  "license": "0BSD",
-  "main": "n/a",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/gatsbyjs/gatsby-starter-blog.git"
-  },
-  "scripts": {
-    "build": "gatsby build",
-    "develop": "NODE_OPTIONS=--openssl-legacy-provider gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
-    "start": "gatsby develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1",
-    "deploy": "NODE_OPTIONS=--openssl-legacy-provider gatsby build && gh-pages -d public"
+    "@fontsource/ibm-plex-mono": "^5",
+    "@fontsource/ibm-plex-sans": "^5",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@mdx-js/mdx": "^3",
+    "concurrently": "^9",
+    "gh-pages": "^6",
+    "gray-matter": "^4",
+    "marked": "^15",
+    "marked-highlight": "^2.2.4",
+    "prismjs": "^1.30.0",
+    "serve": "^14",
+    "tsx": "^4"
   }
 }
