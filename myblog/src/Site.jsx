@@ -29,13 +29,22 @@ function Bio() {
 }
 
 function Announcements({ updates }) {
+  const byYear = new Map()
+  for (const update of updates) {
+    const year = update.date.slice(0, 4)
+    if (!byYear.has(year)) byYear.set(year, [])
+    byYear.get(year).push(update)
+  }
   return <aside className="announcements" aria-labelledby="announcements-heading">
     <h2 id="announcements-heading">Announcements</h2>
-    <ol>{updates.map(update => <li key={update.path}>
-      <DateLabel date={update.date} />
-      <h3>{update.title}</h3>
-      {update.body}
-    </li>)}</ol>
+    {Array.from(byYear, ([year, items], index) => <details key={year} open={index === 0}>
+      <summary>{year}</summary>
+      <ol>{items.map(update => <li key={update.path}>
+        {update.date !== year && <DateLabel date={update.date} />}
+        <h3>{update.title}</h3>
+        {update.body}
+      </li>)}</ol>
+    </details>)}
   </aside>
 }
 
